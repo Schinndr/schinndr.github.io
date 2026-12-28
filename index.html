@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schinndr ✦ comms</title>
+<meta name="description" content="digital art commissions by schinndr: icon, half body, full body and portfolio">
+<meta property="og:title" content="schinndr ✦ comms">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://schinndr.github.io/">
+<meta property="og:image" content="https://schinndr.github.io/assets/images/computer.png">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,800&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: #fff; color: #000;
+    font-family: 'Open Sans', Verdana, sans-serif;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  main { width: 100%; max-width: 540px; }
+
+  /* menu */
+  nav {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: #636363; border: 3px solid #000; margin-bottom: 16px;
+    color: #fff; text-align: center; white-space: nowrap;
+    font: clamp(.82rem, 4vw, 1.25rem)/1.25 Roboto, Arial, sans-serif;
+  }
+  nav > * { padding: 2px 0; }
+  nav a { color: #fff; }
+  nav a:hover { text-decoration: none; text-shadow: 0 0 6px #bfe0ff, 0 0 2px #bfe0ff; }
+  nav a[aria-current]::before { content: "✦ "; }
+
+  /* home */
+  .home { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; align-items: center; }
+  .home h1 { font-style: italic; font-weight: 800; font-size: 1.6rem; text-align: right; }
+  .home p { font-size: .85rem; line-height: 1.35; }
+  .home p a { color: inherit; text-decoration: underline dotted; }
+  .home img { width: 100%; height: auto; }
+
+  /* tabelas de preço */
+  .banner { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+  .frame {
+    border: 3px solid #000; padding: 4px;
+    background: linear-gradient(0deg, #fff 13%, #6b6b6b 54%);
+    animation: bounce-down .65s ease both;
+  }
+  .frame img { display: block; width: 100%; height: auto; }
+  .pager {
+    background: linear-gradient(0deg, #adadad 0%, #303030 63%);
+    color: #fff; text-align: right; padding: 2px 6px;
+    font: 700 1.05rem/1.25 Verdana, sans-serif;
+  }
+  .pager a { color: #fff; text-decoration: none; padding: 0 2px; }
+  .pager a:hover { text-decoration: underline; }
+
+  /* portfólio */
+  .gallery img {
+    display: block; width: 100%; height: auto; margin-bottom: 12px;
+    animation: tilt-left .25s ease both;
+  }
+  .gallery img:last-child { animation-name: tilt-right; }
+  .soon { display: none; text-align: center; padding: 32px 0; }
+  .gallery:not(:has(img)) + .soon { display: block; }
+  .back { display: block; width: 36px; margin: 12px auto; color: #000; }
+
+  @keyframes bounce-down {
+    0% { opacity: 0; transform: translateY(-.7rem); }
+    60% { opacity: 1; transform: translateY(.5rem); }
+    85% { transform: translateY(-.15rem); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes tilt-left { from { opacity: 0; transform: rotate(3deg); } to { opacity: 1; transform: none; } }
+  @keyframes tilt-right { from { opacity: 0; transform: rotate(-3deg); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  @media (max-width: 460px) {
+    .home { grid-template-columns: 1fr; }
+    .home img { order: -1; max-width: 270px; justify-self: center; }
+    .home h1 { text-align: center; }
+    .home p { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="menu">
+    <a href="#icon">icon</a>
+    <a href="#halfbody">half body</a>
+    <a href="#fullbody">full body</a>
+    <span><a href="#portfolio">portfolio</a>.</span>
+  </nav>
+
+  <!-- ================= HOME ================= -->
+  <section class="home" data-page="home">
+    <div>
+      <h1>SCHINNDR</h1>
+      <p>*i work with <b>digital art</b> of many kinds, fanart, original character, character design etc.<br>
+      *comm me in any of my social medias, im more active on instagram
+      <a href="https://www.instagram.com/v2schinndr/" target="_blank" rel="noopener"><b>@V2schinndr</b></a>.<br>
+      *payment via <b>Paypal</b>, you can check the prices <a href="#icon">here</a>, keep in mind they can
+      <b>change</b> based on the complexity of the piece. You can also check my <a href="#portfolio"><b>portfolio.</b></a></p>
+    </div>
+    <img src="assets/images/computer.png" alt="retro computer showing a doodle of a girl with glasses">
+  </section>
+
+  <!-- ================= ICON ================= -->
+  <section data-page="icon">
+    <img class="banner" src="assets/images/image08.jpg" alt="" onerror="this.remove()">
+    <div class="frame">
+      <img src="assets/images/icon.jpg" width="1080" height="1920" alt="bust commissions: sketch $5, color $7, render $12">
+    </div>
+    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
+  </section>
+
+  <!-- ================= HALF BODY ================= -->
+  <section data-page="halfbody">
+    <img class="banner" src="assets/images/image02.jpg" alt="" onerror="this.remove()">
+    <div class="frame">
+      <img src="assets/images/halfbody.jpg" width="1080" height="1920" alt="half body commissions: sketch $10, color $13, render $19">
+    </div>
+    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
+  </section>
+
+  <!-- ================= FULL BODY ================= -->
+  <section data-page="fullbody">
+    <img class="banner" src="assets/images/image06.jpg" alt="" onerror="this.remove()">
+    <div class="frame">
+      <img src="assets/images/fullbody.jpg" width="1080" height="1920" alt="full body commissions: sketch $15, color $19, render $25">
+    </div>
+    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
+  </section>
+
+  <!-- ================= PORTFOLIO ================= -->
+  <section data-page="portfolio">
+    <!-- para somar um desenho: suba a imagem em assets/images e copie uma linha <img> -->
+    <div class="gallery">
+      <img src="assets/images/image07.jpg" alt="portfolio piece" onerror="this.remove()">
+      <img src="assets/images/image09.jpg" alt="portfolio piece" onerror="this.remove()">
+      <img src="assets/images/image01.jpg" alt="portfolio piece" onerror="this.remove()">
+      <img src="assets/images/image12.jpg" alt="portfolio piece" onerror="this.remove()">
+    </div>
+    <p class="soon">portfolio coming soon ♡</p>
+    <a class="back" href="#home" aria-label="back to home">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4l2 2-5 5h13v2H8l5 5-2 2-8-8z"/></svg>
+    </a>
+  </section>
+</main>
+
+<script>
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const links = document.querySelectorAll('nav a');
+
+  function show() {
+    let page = location.hash.slice(1).toLowerCase() || 'home';
+    if (page === 'portifolio') page = 'portfolio';
+    if (!pages.some(p => p.dataset.page === page)) page = 'home';
+    pages.forEach(p => { p.hidden = p.dataset.page !== page; });
+    links.forEach(a => {
+      if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    scrollTo(0, 0);
+  }
+
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
