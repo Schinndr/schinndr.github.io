@@ -13,17 +13,9 @@
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-    /* cores originais no mural */
-  .silk { grid-template: 1fr / 1fr; }
-  .silk span:nth-child(n+2) { display: none; }
-  .silk span, a:hover .silk span { background: #fff; }
-  .silk svg, .b-full .silk svg { mix-blend-mode: normal; filter: none; left: 50%; right: auto; width: auto; height: 100%; transform: translateX(-50%); }
-  .b-icon .silk svg { aspect-ratio: 409 / 438; }
-  .b-half .silk svg { aspect-ratio: 409 / 440; }
-  .b-full .silk svg { aspect-ratio: 330 / 488; }
   :root {
-    --bg: #07070a; --ink: #f2efe6; --pink: #ff3d9a; --acid: #d7ff2f;
-    --cyan: #27d9ff; --orange: #ff7a1a; --violet: #9b6bff; --blue: #1433ff;
+    --bg: #07070a; --ink: #f2efe6; --pink: #E1E3A0; --acid: #9BDB4D;
+    --cyan: #839FEE; --orange: #32549D; --violet: #839FEE; --blue: #1433ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font: .9rem/1.5 'Space Mono', ui-monospace, monospace; }
@@ -290,7 +282,7 @@
   $('.ticker div').textContent = msg.repeat(12);
 
   // serigrafias do mural
-  const crops = { icon: '92 1309 409 438', halfbody: '92 1307 409 440', fullbody: '147 1372 330 488' };
+  const crops = { icon: '92 1309 409 438', halfbody: '150 1307 330 370', fullbody: '140 1384 340 400' };
   document.querySelectorAll('.silk').forEach(el => {
     const art = el.dataset.art;
     el.innerHTML = `<span><svg viewBox="${crops[art]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/images/${art}.jpg" width="1080" height="1920"/></svg></span>`.repeat(4);
