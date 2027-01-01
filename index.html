@@ -40,13 +40,15 @@
   }
   .block .num { position: absolute; right: 6px; top: 4px; z-index: 2; background: var(--bg); color: var(--ink); padding: 0 6px; font-size: .7rem; }
 
-  .b-title { grid-column: span 8; grid-row: span 2; background: var(--ink); color: var(--bg); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .b-title { grid-column: span 7; grid-row: span 2; background: var(--ink); color: var(--bg); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
   .b-title h1 { font-size: clamp(3rem, min(11vw, 13svh), 10rem); }
   .glyph { position: absolute; right: 8px; bottom: -14px; font: 8rem/1 Anton, Impact, sans-serif; opacity: .9; }
   .b-full .silk svg { filter: grayscale(1) contrast(2.3) brightness(.9); }
   .b-title p { max-width: 62ch; font-size: .8rem; }
-  .b-pc { grid-column: span 4; grid-row: span 2; background: var(--blue); display: grid; place-items: center; padding: 12px; }
-  .b-pc img { width: 100%; height: 100%; object-fit: contain; min-height: 0; position: absolute; inset: 0; padding: 12px; }
+  .b-pc { grid-column: span 5; grid-row: span 2; background: var(--blue); }
+  .b-pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px 14px 46px; transition: transform .2s; }
+  .b-pc:hover img { transform: rotate(-3deg) scale(1.04); }
+  @media (min-width: 761px) { .wall { grid-template-rows: repeat(2, minmax(150px, 22svh)) repeat(3, minmax(84px, 14svh)) minmax(100px, 15svh); } }
   .b-icon { grid-column: span 4; grid-row: span 3; }
   .b-half { grid-column: span 4; grid-row: span 3; }
   .b-full { grid-column: span 4; grid-row: span 3; }
@@ -131,7 +133,7 @@
     .b-title { grid-row: span 3; }
     .b-title { justify-content: center; gap: 18px; }
     .b-title h1 { font-size: 23vw; }
-    .b-pc { grid-row: span 2; }
+    .b-pc { grid-row: span 3; }
     .b-icon { grid-column: span 2; grid-row: span 2; }
     .b-half, .b-full { grid-column: span 1; grid-row: span 2; }
     .b-worlds, .b-port, .b-terms, .b-comm { grid-column: span 1; }
@@ -153,7 +155,7 @@
     <a href="https://www.instagram.com/v2schinndr/" target="_blank" rel="noopener"><b>@V2schinndr</b></a>.<br>
     *payment via <b>Paypal</b>.</p>
   </div>
-  <div class="block b-pc"><img src="assets/images/computer.png" alt="retro computer showing a doodle of a girl with glasses"></div>
+  <a class="block b-pc" href="https://ko-fi.com/v2schinndr" target="_blank" rel="noopener"><img src="assets/images/computer.png" alt="retro computer showing a doodle of a girl with glasses"><span class="label">tip me on ko-fi! ♡</span></a>
 
   <a class="block b-icon" href="#icon"><div class="silk" data-art="icon"></div><span class="num">01</span><span class="label">icon · $5+</span></a>
   <a class="block b-half" href="#halfbody"><div class="silk" data-art="halfbody"></div><span class="num">02</span><span class="label">half body · $10+</span></a>
