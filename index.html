@@ -45,7 +45,7 @@
   .glyph { position: absolute; right: 8px; bottom: -14px; font: 8rem/1 Anton, Impact, sans-serif; opacity: .9; }
   .b-full .silk svg { filter: grayscale(1) contrast(2.3) brightness(.9); }
   .b-title p { max-width: 62ch; font-size: .8rem; }
-  .b-pc { grid-column: span 5; grid-row: span 2; background: var(--blue); }
+  .b-pc { grid-column: span 5; grid-row: span 2; background: var(--blue) url("assets/images/bliss.jpg") center / cover no-repeat; }
   .b-pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px 14px 46px; transition: transform .2s; }
   .b-pc:hover img { transform: rotate(-3deg) scale(1.04); }
   @media (min-width: 761px) { .wall { grid-template-rows: repeat(2, minmax(150px, 22svh)) repeat(3, minmax(84px, 14svh)) minmax(100px, 15svh); } }
@@ -60,7 +60,7 @@
   .block:not(.b-title):not(.b-pc) { transition: filter .2s; }
   a.block:hover { filter: saturate(1.4) brightness(1.15); }
 
-  /* serigrafia: a mesma arte em quatro tintas */
+  /* serigrafia */
   .silk { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; }
   .silk span { position: relative; isolation: isolate; background: var(--c); overflow: hidden; }
   .silk svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.35) brightness(1.08); }
@@ -86,7 +86,7 @@
   .head p { font-weight: 700; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
 
-  /* três projeções: sketch | color | render */
+  /*  sketch | color | render */
   .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
   .triptych figure { background: #fff; color: #000; display: flex; flex-direction: column; }
   .triptych svg { display: block; width: 100%; aspect-ratio: 1; }
@@ -168,7 +168,6 @@
 </main>
 
 <!-- ================= SALAS ================= -->
-<!-- para mudar um preço: edite o número no <b class="big">, no bloco do mural e suba a nova tabela -->
 
 <section class="room" id="r-icon" style="--c: var(--pink)" hidden>
   <header class="head"><h2>icon</h2><p>bust · 01</p></header>
@@ -264,7 +263,7 @@
 <dialog><img alt=""></dialog>
 
 <script>
-  // ===== AJUSTES RÁPIDOS =====
+  // ===== AJUSTES  =====
   const OPEN = true;          // false = agenda fechada
   const PIECES = [            // uma linha por arte do portfólio; tag: 'OC', 'fanart' ou 'commission'
     { file: 'port1.png', tag: '' },
@@ -282,14 +281,14 @@
   const msg = (OPEN ? 'commissions: open ✅' : 'commissions: closed ❌') + ' ✦ characters ✦ worlds (soon) ✦ ';
   $('.ticker div').textContent = msg.repeat(12);
 
-  // serigrafias do mural (recorte do "render" de cada tabela)
+  // serigrafias do mural
   const crops = { icon: '92 1309 409 438', halfbody: '150 1307 330 370', fullbody: '140 1384 340 400' };
   document.querySelectorAll('.silk').forEach(el => {
     const art = el.dataset.art;
     el.innerHTML = `<span><svg viewBox="${crops[art]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/images/${art}.jpg" width="1080" height="1920"/></svg></span>`.repeat(4);
   });
 
-  // acervo: procura em assets/images, depois na raiz; o que não existir some
+  // acervo: procura em assets/images, depois na raiz; o que nao existir some
   const box = $('dialog');
   PIECES.forEach((p, i) => {
     const item = document.createElement('button');
@@ -308,7 +307,7 @@
   });
   box.onclick = () => box.close();
 
-  // navegação: cada bloco do mural se expande até virar uma sala
+  // navegação: cada bloco do mural se expande ate virar uma sala
   const order = ['icon', 'halfbody', 'fullbody', 'worlds', 'portfolio', 'terms'];
   const reel = $('.reel');
 
@@ -333,7 +332,7 @@
     room.scrollTop = 0;
   }
 
-  // setas (ou deslizar o dedo) passam de sala em sala; Esc volta ao mural
+  // setas (ou deslizar o dedo) passam de sala em sala;
   function step(d) {
     const i = order.indexOf(location.hash.slice(1));
     if (i >= 0) location.hash = order[(i + d + order.length) % order.length];
