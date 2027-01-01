@@ -3,171 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>schinndr ✦ comms</title>
-<meta name="description" content="digital art commissions by schinndr: icon, half body, full body and portfolio">
-<meta property="og:title" content="schinndr ✦ comms">
+<meta name="color-scheme" content="dark">
+<title>schinndr ✦ characters &amp; worlds</title>
+<meta name="description" content="digital art commissions: fanart, original characters and character design by schinndr">
+<meta property="og:title" content="schinndr ✦ characters &amp; worlds">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://schinndr.github.io/">
 <meta property="og:image" content="https://schinndr.github.io/assets/images/computer.png">
 <link rel="icon" type="image/png" href="assets/images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,800&family=Roboto&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #07070a; --ink: #f2efe6; --pink: #ff3d9a; --acid: #d7ff2f;
+    --cyan: #27d9ff; --orange: #ff7a1a; --violet: #9b6bff; --blue: #1433ff;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
-  body {
-    background: #fff; color: #000;
-    font-family: 'Open Sans', Verdana, sans-serif;
-    min-height: 100vh; min-height: 100svh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px 16px;
-  }
-  main { width: 100%; max-width: 540px; }
+  body { background: var(--bg); color: var(--ink); font: .9rem/1.5 'Space Mono', ui-monospace, monospace; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  h1, h2, .big { font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; line-height: .95; text-transform: uppercase; letter-spacing: .01em; }
+  :focus-visible { outline: 3px solid var(--acid); outline-offset: -3px; }
 
-  /* menu */
-  nav {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    background: #636363; border: 3px solid #000; margin-bottom: 16px;
-    color: #fff; text-align: center; white-space: nowrap;
-    font: clamp(.82rem, 4vw, 1.25rem)/1.25 Roboto, Arial, sans-serif;
-  }
-  nav > * { padding: 2px 0; }
-  nav a { color: #fff; }
-  nav a:hover { text-decoration: none; text-shadow: 0 0 6px #bfe0ff, 0 0 2px #bfe0ff; }
-  nav a[aria-current]::before { content: "✦ "; }
+  /* ---------- faixa de status ---------- */
+  .ticker { overflow: hidden; white-space: nowrap; background: var(--acid); color: #000; font-weight: 700; height: 30px; line-height: 30px; }
+  .ticker div { display: inline-block; animation: run 30s linear infinite; }
 
-  /* home */
-  .home { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; align-items: center; }
-  .home h1 { font-style: italic; font-weight: 800; font-size: 1.6rem; text-align: right; }
-  .home p { font-size: .85rem; line-height: 1.35; }
-  .home p a { color: inherit; text-decoration: underline dotted; }
-  .home img { width: 100%; height: auto; }
+  /* ---------- o mural ---------- */
+  .wall {
+    display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(84px, calc((100svh - 30px - 20px) / 6));
+    gap: 4px; padding: 4px;
+  }
+  .block { position: relative; overflow: hidden; text-decoration: none; display: block; isolation: isolate; }
+  .block .label {
+    position: absolute; left: 0; bottom: 0; z-index: 2; background: var(--bg); color: var(--ink);
+    padding: 4px 10px; font: 1.5rem/1.1 Anton, Impact, sans-serif; text-transform: uppercase;
+  }
+  .block .num { position: absolute; right: 6px; top: 4px; z-index: 2; background: var(--bg); color: var(--ink); padding: 0 6px; font-size: .7rem; }
 
-  /* tabelas de preço */
-  .banner { display: block; width: 100%; height: auto; margin-bottom: 8px; }
-  .frame {
-    border: 3px solid #000; padding: 4px;
-    background: linear-gradient(0deg, #fff 13%, #6b6b6b 54%);
-    animation: bounce-down .65s ease both;
-  }
-  .frame img { display: block; width: 100%; height: auto; }
-  .pager {
-    background: linear-gradient(0deg, #adadad 0%, #303030 63%);
-    color: #fff; text-align: right; padding: 2px 6px;
-    font: 700 1.05rem/1.25 Verdana, sans-serif;
-  }
-  .pager a { color: #fff; text-decoration: none; padding: 0 2px; }
-  .pager a:hover { text-decoration: underline; }
+  .b-title { grid-column: span 8; grid-row: span 2; background: var(--ink); color: var(--bg); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .b-title h1 { font-size: clamp(3rem, min(11vw, 13svh), 10rem); }
+  .glyph { position: absolute; right: 8px; bottom: -14px; font: 8rem/1 Anton, Impact, sans-serif; opacity: .9; }
+  .b-full .silk svg { filter: grayscale(1) contrast(2.3) brightness(.9); }
+  .b-title p { max-width: 62ch; font-size: .8rem; }
+  .b-pc { grid-column: span 4; grid-row: span 2; background: var(--blue); display: grid; place-items: center; padding: 12px; }
+  .b-pc img { width: 100%; height: 100%; object-fit: contain; min-height: 0; position: absolute; inset: 0; padding: 12px; }
+  .b-icon { grid-column: span 4; grid-row: span 3; }
+  .b-half { grid-column: span 4; grid-row: span 3; }
+  .b-full { grid-column: span 4; grid-row: span 3; }
+  .b-worlds { grid-column: span 4; }
+  .b-port { grid-column: span 3; background: var(--pink); color: #000; }
+  .b-terms { grid-column: span 2; background: var(--violet); color: #000; }
+  .b-comm { grid-column: span 3; background: var(--orange); color: #000; display: grid; place-items: center; text-align: center; font-size: 1.7rem; }
 
-  /* portfólio */
-  .gallery img {
-    display: block; width: 100%; height: auto; margin-bottom: 12px;
-    animation: tilt-left .25s ease both;
-  }
-  .gallery img:last-child { animation-name: tilt-right; }
-  .soon { display: none; text-align: center; padding: 32px 0; }
-  .gallery:not(:has(img)) + .soon { display: block; }
-  .back { display: block; width: 36px; margin: 12px auto; color: #000; }
+  .block:not(.b-title):not(.b-pc) { transition: filter .2s; }
+  a.block:hover { filter: saturate(1.4) brightness(1.15); }
 
-  @keyframes bounce-down {
-    0% { opacity: 0; transform: translateY(-.7rem); }
-    60% { opacity: 1; transform: translateY(.5rem); }
-    85% { transform: translateY(-.15rem); }
-    100% { opacity: 1; transform: none; }
-  }
-  @keyframes tilt-left { from { opacity: 0; transform: rotate(3deg); } to { opacity: 1; transform: none; } }
-  @keyframes tilt-right { from { opacity: 0; transform: rotate(-3deg); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  /* serigrafia: a mesma arte em quatro tintas */
+  .silk { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; }
+  .silk span { position: relative; isolation: isolate; background: var(--c); overflow: hidden; }
+  .silk svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.35) brightness(1.08); }
+  .silk span:nth-child(1) { --c: var(--pink); --n: var(--acid); }
+  .silk span:nth-child(2) { --c: var(--cyan); --n: var(--pink); }
+  .silk span:nth-child(3) { --c: var(--acid); --n: var(--violet); }
+  .silk span:nth-child(4) { --c: var(--orange); --n: var(--cyan); }
+  a:hover .silk span { background: var(--n); }
 
-  @media (max-width: 460px) {
-    .home { grid-template-columns: 1fr; }
-    .home img { order: -1; max-width: 270px; justify-self: center; }
-    .home h1 { text-align: center; }
-    .home p { font-size: .95rem; }
+  .blueprint {
+    background-color: #0b1e52;
+    background-image: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
+  .soon-tag { position: absolute; left: 10px; top: 6px; font: 1.5rem Anton, Impact, sans-serif; color: var(--cyan); text-transform: uppercase; }
+
+  /* ---------- salas (um bloco que toma a tela) ---------- */
+  .room { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow-y: auto; padding: 0 0 96px; }
+  .room[hidden] { display: none; }
+  .room.in { animation: open .45s cubic-bezier(.7,0,.2,1) both; }
+  .head { padding: 14px 16px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; color: #000; background: var(--c, var(--ink)); }
+  .head h2 { font-size: clamp(3rem, 12vw, 9rem); }
+  .head p { font-weight: 700; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+  /* três projeções: sketch | color | render */
+  .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .triptych figure { background: #fff; color: #000; display: flex; flex-direction: column; }
+  .triptych svg { display: block; width: 100%; aspect-ratio: 1; }
+  .triptych figcaption { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 12px; background: var(--c); }
+  .triptych .big { font-size: 2.6rem; }
+  .note { margin-top: 12px; font-size: .8rem; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; text-decoration: underline; }
+  details img { display: block; width: 100%; max-width: 480px; margin-top: 10px; }
+
+  .btn { display: inline-block; margin-top: 18px; padding: 10px 24px; background: var(--acid); color: #000; font-weight: 700; text-decoration: none; box-shadow: 6px 6px 0 var(--pink); }
+  .btn:hover { box-shadow: 2px 2px 0 var(--pink); transform: translate(4px, 4px); }
+
+  .prose { max-width: 680px; }
+  .prose h3 { margin: 22px 0 6px; color: var(--acid); text-transform: uppercase; font-size: .9rem; }
+  .prose ol { padding-left: 24px; }
+
+  .soon-room { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+  .soon-room .big { font-size: clamp(3.5rem, 15vw, 11rem); }
+
+  /* acervo do portfólio */
+  .library { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 4px; }
+  .item { text-align: left; background: #15151c; }
+  .item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .item span { display: flex; justify-content: space-between; padding: 4px 8px; font-size: .72rem; }
+  .empty { display: none; }
+  .library:empty + .empty { display: block; }
+  dialog { margin: auto; max-width: 94vw; max-height: 92svh; border: 3px solid var(--acid); background: #000; }
+  dialog::backdrop { background: rgba(0,0,0,.9); }
+  dialog img { display: block; max-width: 100%; max-height: 88svh; cursor: zoom-out; }
+
+  /* ---------- carretel de navegação ---------- */
+  .reel { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; gap: 3px; padding: 3px; background: #000; overflow-x: auto; }
+  .reel[hidden] { display: none; }
+  .reel a { flex: 1 0 auto; min-width: 84px; padding: 16px 10px 8px; background: var(--c); color: #000; font: 1rem Anton, Impact, sans-serif; text-transform: uppercase; text-decoration: none; text-align: center; }
+  .reel a[aria-current] { background: var(--ink); box-shadow: inset 0 8px 0 var(--c); }
+
+  @keyframes run { to { transform: translateX(-50%); } }
+  @keyframes open { from { clip-path: inset(var(--t) var(--r) var(--b) var(--l)); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (max-width: 760px) {
+    .wall { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 118px; }
+    .b-title, .b-pc { grid-column: span 2; }
+    .b-title { grid-row: span 3; }
+    .b-title { justify-content: center; gap: 18px; }
+    .b-title h1 { font-size: 23vw; }
+    .b-pc { grid-row: span 2; }
+    .b-icon { grid-column: span 2; grid-row: span 2; }
+    .b-half, .b-full { grid-column: span 1; grid-row: span 2; }
+    .b-worlds, .b-port, .b-terms, .b-comm { grid-column: span 1; }
+    .triptych { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <nav aria-label="menu">
-    <a href="#icon">icon</a>
-    <a href="#halfbody">half body</a>
-    <a href="#fullbody">full body</a>
-    <span><a href="#portfolio">portfolio</a>.</span>
-  </nav>
 
-  <!-- ================= HOME ================= -->
-  <section class="home" data-page="home">
-    <div>
-      <h1>SCHINNDR</h1>
-      <p>*i work with <b>digital art</b> of many kinds, fanart, original character, character design etc.<br>
-      *comm me in any of my social medias, im more active on instagram
-      <a href="https://www.instagram.com/v2schinndr/" target="_blank" rel="noopener"><b>@V2schinndr</b></a>.<br>
-      *payment via <b>Paypal</b>, you can check the prices <a href="#icon">here</a>, keep in mind they can
-      <b>change</b> based on the complexity of the piece. You can also check my <a href="#portfolio"><b>portfolio.</b></a></p>
-    </div>
-    <img src="assets/images/computer.png" alt="retro computer showing a doodle of a girl with glasses">
-  </section>
+<div class="ticker" aria-label="commission status"><div></div></div>
 
-  <!-- ================= ICON ================= -->
-  <section data-page="icon">
-    <img class="banner" src="assets/images/image08.jpg" alt="" onerror="this.remove()">
-    <div class="frame">
-      <img src="assets/images/icon.jpg" width="1080" height="1920" alt="bust commissions: sketch $5, color $7, render $12">
-    </div>
-    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
-  </section>
+<!-- ================= O MURAL ================= -->
+<main class="wall">
+  <div class="block b-title">
+    <h1>Schinndr</h1>
+    <p>*we work with <b>digital art</b>: fanart, original characters, character design. buildings and location concept art <b>coming soon</b>.<br>
+    *comm us through our social medias, we're more active on instagram
+    <a href="https://www.instagram.com/v2schinndr/" target="_blank" rel="noopener"><b>@V2schinndr</b></a>.<br>
+    *payment via <b>Paypal</b>.</p>
+  </div>
+  <div class="block b-pc"><img src="assets/images/computer.png" alt="retro computer showing a doodle of a girl with glasses"></div>
 
-  <!-- ================= HALF BODY ================= -->
-  <section data-page="halfbody">
-    <img class="banner" src="assets/images/image02.jpg" alt="" onerror="this.remove()">
-    <div class="frame">
-      <img src="assets/images/halfbody.jpg" width="1080" height="1920" alt="half body commissions: sketch $10, color $13, render $19">
-    </div>
-    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
-  </section>
+  <a class="block b-icon" href="#icon"><div class="silk" data-art="icon"></div><span class="num">01</span><span class="label">icon · $5+</span></a>
+  <a class="block b-half" href="#halfbody"><div class="silk" data-art="halfbody"></div><span class="num">02</span><span class="label">half body · $10+</span></a>
+  <a class="block b-full" href="#fullbody"><div class="silk" data-art="fullbody"></div><span class="num">03</span><span class="label">full body · $15+</span></a>
 
-  <!-- ================= FULL BODY ================= -->
-  <section data-page="fullbody">
-    <img class="banner" src="assets/images/image06.jpg" alt="" onerror="this.remove()">
-    <div class="frame">
-      <img src="assets/images/fullbody.jpg" width="1080" height="1920" alt="full body commissions: sketch $15, color $19, render $25">
-    </div>
-    <p class="pager">page <a href="#icon">1</a>|<a href="#halfbody">2</a>|<a href="#fullbody">3</a><a href="#portfolio">...</a></p>
-  </section>
-
-  <!-- ================= PORTFOLIO ================= -->
-  <section data-page="portfolio">
-    <!-- para somar um desenho: suba a imagem em assets/images e copie uma linha <img> -->
-    <div class="gallery">
-      <img src="assets/images/image07.jpg" alt="portfolio piece" onerror="this.remove()">
-      <img src="assets/images/image09.jpg" alt="portfolio piece" onerror="this.remove()">
-      <img src="assets/images/image01.jpg" alt="portfolio piece" onerror="this.remove()">
-      <img src="assets/images/image12.jpg" alt="portfolio piece" onerror="this.remove()">
-    </div>
-    <p class="soon">portfolio coming soon ♡</p>
-    <a class="back" href="#home" aria-label="back to home">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 4l2 2-5 5h13v2H8l5 5-2 2-8-8z"/></svg>
-    </a>
-  </section>
+  <a class="block b-worlds blueprint" href="#worlds"><span class="soon-tag">soon 近日公開</span><span class="num">04</span><span class="label">worlds</span></a>
+  <a class="block b-port" href="#portfolio"><span class="glyph" aria-hidden="true">✶</span><span class="num">05</span><span class="label">portfolio</span></a>
+  <a class="block b-terms" href="#terms"><span class="glyph" aria-hidden="true">§</span><span class="num">06</span><span class="label">terms</span></a>
+  <a class="block b-comm big" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission<br>us ♡</a>
 </main>
 
+<!-- ================= SALAS ================= -->
+<!-- para mudar um preço: edite o número no <b class="big">, no bloco do mural e suba a nova tabela -->
+
+<section class="room" id="r-icon" style="--c: var(--pink)" hidden>
+  <header class="head"><h2>icon</h2><p>bust · 01</p></header>
+  <div class="wrap">
+    <div class="triptych">
+      <figure><svg viewBox="95 432 409 405" preserveAspectRatio="xMidYMid slice" role="img" aria-label="icon sketch example"><image href="assets/images/icon.jpg" width="1080" height="1920"/></svg><figcaption>sketch <b class="big">$5</b></figcaption></figure>
+      <figure><svg viewBox="92 854 409 437" preserveAspectRatio="xMidYMid slice" role="img" aria-label="icon color example"><image href="assets/images/icon.jpg" width="1080" height="1920"/></svg><figcaption>color <b class="big">$7</b></figcaption></figure>
+      <figure><svg viewBox="92 1309 409 438" preserveAspectRatio="xMidYMid slice" role="img" aria-label="icon render example"><image href="assets/images/icon.jpg" width="1080" height="1920"/></svg><figcaption>render <b class="big">$12</b></figcaption></figure>
+    </div>
+    <p class="note">prices in USD, starting at. they can change based on the complexity of the piece.</p>
+    <details><summary>see the original price sheet</summary><img src="assets/images/icon.jpg" alt="icon price sheet" loading="lazy"></details>
+    <a class="btn" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission us ♡</a>
+  </div>
+</section>
+
+<section class="room" id="r-halfbody" style="--c: var(--cyan)" hidden>
+  <header class="head"><h2>half body</h2><p>02</p></header>
+  <div class="wrap">
+    <div class="triptych">
+      <figure><svg viewBox="95 432 409 413" preserveAspectRatio="xMidYMid slice" role="img" aria-label="half body sketch example"><image href="assets/images/halfbody.jpg" width="1080" height="1920"/></svg><figcaption>sketch <b class="big">$10</b></figcaption></figure>
+      <figure><svg viewBox="92 854 409 441" preserveAspectRatio="xMidYMid slice" role="img" aria-label="half body color example"><image href="assets/images/halfbody.jpg" width="1080" height="1920"/></svg><figcaption>color <b class="big">$13</b></figcaption></figure>
+      <figure><svg viewBox="92 1307 409 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="half body render example"><image href="assets/images/halfbody.jpg" width="1080" height="1920"/></svg><figcaption>render <b class="big">$19</b></figcaption></figure>
+    </div>
+    <p class="note">prices in USD, starting at. they can change based on the complexity of the piece.</p>
+    <details><summary>see the original price sheet</summary><img src="assets/images/halfbody.jpg" alt="half body price sheet" loading="lazy"></details>
+    <a class="btn" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission us ♡</a>
+  </div>
+</section>
+
+<section class="room" id="r-fullbody" style="--c: var(--acid)" hidden>
+  <header class="head"><h2>full body</h2><p>03</p></header>
+  <div class="wrap">
+    <div class="triptych">
+      <figure><svg viewBox="150 392 330 494" style="aspect-ratio: 330/490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="full body sketch example"><image href="assets/images/fullbody.jpg" width="1080" height="1920"/></svg><figcaption>sketch <b class="big">$15</b></figcaption></figure>
+      <figure><svg viewBox="147 886 330 486" style="aspect-ratio: 330/490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="full body color example"><image href="assets/images/fullbody.jpg" width="1080" height="1920"/></svg><figcaption>color <b class="big">$19</b></figcaption></figure>
+      <figure><svg viewBox="147 1372 330 488" style="aspect-ratio: 330/490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="full body render example"><image href="assets/images/fullbody.jpg" width="1080" height="1920"/></svg><figcaption>render <b class="big">$25</b></figcaption></figure>
+    </div>
+    <p class="note">prices in USD, starting at. they can change based on the complexity of the piece.</p>
+    <details><summary>see the original price sheet</summary><img src="assets/images/fullbody.jpg" alt="full body price sheet" loading="lazy"></details>
+    <a class="btn" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission us ♡</a>
+  </div>
+</section>
+
+<section class="room blueprint" id="r-worlds" style="--c: var(--blue)" hidden>
+  <div class="soon-room">
+    <p class="big">coming<br>soon</p>
+    <p lang="ja">近日公開</p>
+    <p class="prose">worlds: concept art of buildings &amp; places, by Claus Canddie. not open for commissions yet.</p>
+  </div>
+</section>
+
+<section class="room" id="r-portfolio" style="--c: var(--pink)" hidden>
+  <header class="head"><h2>portfolio</h2><p>05 · library</p></header>
+  <div class="wrap">
+    <div class="library"></div>
+    <p class="empty">portfolio coming soon ♡</p>
+    <a class="btn" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission us ♡</a>
+  </div>
+</section>
+
+<section class="room" id="r-terms" style="--c: var(--violet)" hidden>
+  <header class="head"><h2>terms</h2><p>06 · read_me</p></header>
+  <div class="wrap prose">
+    <h3>how to order</h3>
+    <ol>
+      <li>send a DM with your idea and references;</li>
+      <li>we confirm price, deadline, revisions and payment before starting;</li>
+      <li>payment via Paypal.</li>
+    </ol>
+    <h3>what we don't do</h3>
+    <p>no NSFW, and nothing that goes against the Catholic faith (Catechism of the Catholic Church). we may decline any request.</p>
+    <h3>usage</h3>
+    <p>commissions are for personal use. for commercial use (games, products, etc.), tell us before ordering so we can agree on terms.</p>
+    <h3>privacy</h3>
+    <p>we only publish your commission, your name or screenshots of our chat with your permission.</p>
+    <h3>rights</h3>
+    <p>© 2027 all artworks belong to their artists.</p>
+    <a class="btn" href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener">commission us ♡</a>
+  </div>
+</section>
+
+<nav class="reel" aria-label="menu" hidden>
+  <a href="#wall" style="--c: var(--ink)">▦ wall</a>
+  <a href="#icon" style="--c: var(--pink)">icon</a>
+  <a href="#halfbody" style="--c: var(--cyan)">half body</a>
+  <a href="#fullbody" style="--c: var(--acid)">full body</a>
+  <a href="#worlds" style="--c: var(--blue)">worlds</a>
+  <a href="#portfolio" style="--c: var(--pink)">portfolio</a>
+  <a href="#terms" style="--c: var(--violet)">terms</a>
+  <a href="https://ig.me/m/v2schinndr" target="_blank" rel="noopener" style="--c: var(--orange)">comm ♡</a>
+</nav>
+
+<dialog><img alt=""></dialog>
+
 <script>
-  const pages = [...document.querySelectorAll('[data-page]')];
-  const links = document.querySelectorAll('nav a');
+  // ===== AJUSTES RÁPIDOS =====
+  const OPEN = true;          // false = agenda fechada
+  const PIECES = [            // uma linha por arte do portfólio; tag: 'OC', 'fanart' ou 'commission'
+    { file: 'port1.png', tag: '' },
+    { file: 'port2.png', tag: '' },
+    { file: 'port3.png', tag: '' },
+    { file: 'port4.png', tag: '' },
+    { file: 'port5.png', tag: '' },
+    { file: 'port6.png', tag: '' },
+    { file: 'port7.png', tag: '' },
+  ];
+
+  const $ = s => document.querySelector(s);
+
+  // faixa de status
+  const msg = (OPEN ? 'commissions: open ✅' : 'commissions: closed ❌') + ' ✦ characters ✦ worlds (soon) ✦ ';
+  $('.ticker div').textContent = msg.repeat(12);
+
+  // serigrafias do mural (recorte do "render" de cada tabela)
+  const crops = { icon: '92 1309 409 438', halfbody: '150 1307 330 370', fullbody: '140 1384 340 400' };
+  document.querySelectorAll('.silk').forEach(el => {
+    const art = el.dataset.art;
+    el.innerHTML = `<span><svg viewBox="${crops[art]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="assets/images/${art}.jpg" width="1080" height="1920"/></svg></span>`.repeat(4);
+  });
+
+  // acervo: procura em assets/images, depois na raiz; o que não existir some
+  const box = $('dialog');
+  PIECES.forEach((p, i) => {
+    const item = document.createElement('button');
+    const no = 'SC-' + String(i + 1).padStart(3, '0');
+    item.className = 'item';
+    item.innerHTML = `<img alt="portfolio piece ${no}" loading="lazy"><span><b>${no}</b><i>${p.tag}</i></span>`;
+    const img = item.querySelector('img');
+    img.loading = 'eager';
+    img.onerror = () => {
+      if (img.getAttribute('src') !== p.file) img.src = p.file;
+      else item.remove();
+    };
+    img.src = 'assets/images/' + p.file;
+    item.onclick = () => { box.querySelector('img').src = img.src; box.showModal(); };
+    $('.library').append(item);
+  });
+  box.onclick = () => box.close();
+
+  // navegação: cada bloco do mural se expande até virar uma sala
+  const order = ['icon', 'halfbody', 'fullbody', 'worlds', 'portfolio', 'terms'];
+  const reel = $('.reel');
 
   function show() {
-    let page = location.hash.slice(1).toLowerCase() || 'home';
-    if (page === 'portifolio') page = 'portfolio';
-    if (!pages.some(p => p.dataset.page === page)) page = 'home';
-    pages.forEach(p => { p.hidden = p.dataset.page !== page; });
-    links.forEach(a => {
-      if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    scrollTo(0, 0);
+    const name = location.hash.slice(1);
+    const room = order.includes(name) ? $('#r-' + name) : null;
+    box.close();
+    document.querySelectorAll('.room').forEach(r => { r.hidden = r !== room; r.classList.remove('in'); });
+    reel.hidden = !room;
+    document.body.style.overflow = room ? 'hidden' : '';
+    reel.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', !!room && a.hash === '#' + name));
+    if (!room) return;
+
+    const from = $(`.wall a[href="#${name}"]`).getBoundingClientRect();
+    const set = (k, v) => room.style.setProperty(k, Math.max(0, v) + 'px');
+    set('--t', Math.min(from.top, innerHeight - 60));
+    set('--l', from.left);
+    set('--r', innerWidth - from.right);
+    set('--b', innerHeight - from.bottom);
+    void room.offsetWidth;
+    room.classList.add('in');
+    room.scrollTop = 0;
   }
+
+  // setas (ou deslizar o dedo) passam de sala em sala; Esc volta ao mural
+  function step(d) {
+    const i = order.indexOf(location.hash.slice(1));
+    if (i >= 0) location.hash = order[(i + d + order.length) % order.length];
+  }
+  addEventListener('keydown', e => {
+    if (box.open) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'Escape') location.hash = 'wall';
+  });
+  let x = 0, y = 0;
+  addEventListener('touchstart', e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    if (!box.open && !e.target.closest('.reel') && Math.abs(dx) > 80 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   addEventListener('hashchange', show);
   show();
